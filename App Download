@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f4f8">
+  <title>Download CricPulse App — Android APK</title>
+  <link rel="icon" type="image/png" href="https://plain-apac-prod-public.komododecks.com/202610/29/m2TmM6SyQ9C7xurAhnjr/image.jpg">
+  <link rel="apple-touch-icon" href="https://plain-apac-prod-public.komododecks.com/202610/29/m2TmM6SyQ9C7xurAhnjr/image.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3f5fa;
+      --surface: rgba(255, 255, 255, 0.84);
+      --surface-solid: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --ok: #10b981;
+      --ok-soft: rgba(16, 185, 129, 0.12);
+      --warn-bg: rgba(245, 158, 11, 0.11);
+      --warn-border: #d97706;
+      --warn-ink: #92400e;
+      --border: rgba(15, 23, 42, 0.08);
+      --shadow: 0 18px 45px -20px rgba(15, 23, 42, 0.16), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(59, 130, 246, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(99, 102, 241, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.08), transparent 50%),
+        var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      background: rgba(243, 245, 250, 0.84);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1080px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 17px; letter-spacing: -0.02em; color: var(--ink);
+    }
+    .brand img {
+      width: 34px; height: 34px; border-radius: 10px; object-fit: cover;
+      border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
+    }
+    .nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-links a {
+      font-size: 13px; font-weight: 600; color: var(--muted);
+      padding: 7px 13px; border-radius: 999px; transition: all 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--ink); background: rgba(15, 23, 42, 0.05); }
+    .nav-links a.primary-pill { color: var(--accent); background: var(--accent-soft); }
+
+    /* Container */
+    .container { max-width: 1080px; margin: 0 auto; padding: 28px 20px 76px; }
+
+    /* Hero Card */
+    .hero {
+      background: var(--surface);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.85fr);
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 13px; border-radius: 999px;
+      background: var(--ok-soft); color: #047857;
+      font-size: 12px; font-weight: 700; margin-bottom: 14px;
+    }
+    .badge .dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--ok);
+    }
+    .hero h1 {
+      margin: 0 0 12px; font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.14; letter-spacing: -0.03em; font-weight: 800;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p.lead {
+      margin: 0 0 22px; color: var(--muted); font-size: 15px; max-width: 60ch;
+    }
+    .cta-row {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .btn-download {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      height: 52px; padding: 0 24px; border-radius: 16px; border: 0; cursor: pointer;
+      background: linear-gradient(180deg, #3b82f6 0%, var(--accent-dark) 100%);
+      color: #ffffff; font-weight: 800; font-size: 15px; letter-spacing: -0.01em;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.4), 0 12px 24px -8px rgba(37,99,235,0.55);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .btn-download:hover { filter: brightness(1.05); transform: translateY(-1px); }
+    .btn-download:active { transform: scale(0.98); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 52px; padding: 0 18px; border-radius: 16px;
+      background: var(--surface-solid); border: 1px solid var(--border);
+      color: var(--ink); font-weight: 700; font-size: 13.5px;
+      transition: all 0.15s ease;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .dl-status {
+      font-size: 13px; font-weight: 600; color: #047857; min-height: 20px;
+    }
+
+    /* App Preview Showcase Card */
+    .preview-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .app-identity {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .app-identity img.app-icon-lg {
+      width: 64px; height: 64px; border-radius: 18px; object-fit: cover; flex: none;
+      border: 1px solid var(--border); box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.25);
+    }
+    .app-identity h2 {
+      margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em;
+    }
+    .app-identity p {
+      margin: 2px 0 0; font-size: 12.5px; color: var(--subtle); font-weight: 500;
+    }
+    .specs-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .spec-box {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 11px 12px;
+    }
+    .spec-box span {
+      display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--subtle); margin-bottom: 2px;
+    }
+    .spec-box strong {
+      font-size: 13.5px; font-weight: 700; color: var(--ink);
+    }
+
+    /* Section Headings */
+    .sec-head {
+      margin: 28px 0 14px;
+      display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .sec-head h2 {
+      margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.025em;
+    }
+    .sec-head p {
+      margin: 0; font-size: 13.5px; color: var(--muted);
+    }
+
+    /* Installation Steps */
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+    }
+    .step-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
+    }
+    .step-top {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .step-num {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: var(--accent-soft); color: var(--accent);
+      font-weight: 800; font-size: 14px; display: grid; place-items: center;
+    }
+    .step-tag {
+      font-size: 11px; font-weight: 700; color: var(--subtle);
+      background: #f1f5f9; padding: 3px 9px; border-radius: 999px;
+    }
+    .step-card h3 {
+      margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.015em;
+    }
+    .step-card p {
+      margin: 0; font-size: 13.5px; color: var(--muted);
+    }
+    .step-visual {
+      margin-top: auto; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border); background: #eef2ff; aspect-ratio: 16 / 9;
+    }
+    .step-visual img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+
+    /* Security Note */
+    .warn-box {
+      margin-top: 18px;
+      background: var(--warn-bg);
+      border: 1px solid rgba(217, 119, 6, 0.25);
+      border-left: 4px solid var(--warn-border);
+      border-radius: 18px;
+      padding: 16px 20px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .warn-box strong { color: var(--warn-ink); }
+
+    /* Visual Gallery / Real Images Section */
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+    }
+    .shot-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+    }
+    .shot-frame {
+      aspect-ratio: 16 / 10; background: #e2e8f0; overflow: hidden;
+    }
+    .shot-frame img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .shot-cap {
+      padding: 14px 16px;
+    }
+    .shot-cap b {
+      display: block; font-size: 14.5px; font-weight: 700; margin-bottom: 3px;
+    }
+    .shot-cap span {
+      display: block; font-size: 12.5px; color: var(--muted);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap; font-size: 12.5px; color: var(--subtle);
+    }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer-links a:hover { color: var(--accent); font-weight: 600; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 22px; }
+      .steps-grid, .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <img src="https://plain-apac-prod-public.komododecks.com/202610/29/m2TmM6SyQ9C7xurAhnjr/image.jpg" alt="CricPulse Logo">
+        <span>CricPulse</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#install-steps">Install Steps</a>
+        <a href="#app-preview">App Preview</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms</a>
+        <a class="primary-pill" href="#download-apk">Get APK</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="download-apk">
+    <section class="hero">
+      <div>
+        <div class="badge">
+          <span class="dot"></span>
+          <span>Direct Android Installer &middot; CricPulse.apk</span>
+        </div>
+        <h1>Get the <span>CricPulse</span> App on Android</h1>
+        <p class="lead">Download the official <strong>CricPulse.apk</strong> package directly to your Android device for faster navigation, native screen sizing, and quick access to live match contests and support.</p>
+
+        <div class="cta-row">
+          <button type="button" class="btn-download" id="downloadApkBtn" onclick="downloadCricPulseApk()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Download CricPulse.apk</span>
+          </button>
+          <a class="btn-ghost" href="#install-steps">View Install Guide</a>
+        </div>
+        <div class="dl-status" id="downloadStatus" role="status" aria-live="polite"></div>
+      </div>
+
+      <aside class="preview-card" aria-label="Package details">
+        <div class="app-identity">
+          <img class="app-icon-lg" src="https://plain-apac-prod-public.komododecks.com/202610/29/m2TmM6SyQ9C7xurAhnjr/image.jpg" alt="CricPulse App Icon">
+          <div>
+            <h2>CricPulse</h2>
+            <p>Android Package (&middot; .apk)</p>
+          </div>
+        </div>
+        <div class="specs-grid">
+          <div class="spec-box">
+            <span>File Name</span>
+            <strong>CricPulse.apk</strong>
+          </div>
+          <div class="spec-box">
+            <span>Platform</span>
+            <strong>Android (8.0+)</strong>
+          </div>
+          <div class="spec-box">
+            <span>Source</span>
+            <strong>GitHub Release</strong>
+          </div>
+          <div class="spec-box">
+            <span>Support</span>
+            <strong>moderncartstore.care@gmail.com</strong>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="install-steps">
+      <div class="sec-head">
+        <h2>Installation Instructions</h2>
+        <p>Follow these three steps on your Android phone if prompted by your browser or Play Protect.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-num">1</span>
+            <span class="step-tag">Browser Access</span>
+          </div>
+          <h3>Allow your browser to download files</h3>
+          <p>Tap <strong>Download CricPulse.apk</strong> above. If your browser asks for storage or download permission, tap <strong>Allow</strong> so the APK finishes saving to your device.</p>
+          <div class="step-visual">
+            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=80" alt="Android smartphone download screen">
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-num">2</span>
+            <span class="step-tag">Play Protect</span>
+          </div>
+          <h3>Turn off "Play Protect" or "Scan app" during install to prevent errors</h3>
+          <p>For side-loaded APK files outside the Play Store, Google Play Protect or device app scanners may block or warn during installation. Temporarily turn off <strong>Scan apps with Play Protect</strong> (or <strong>Scan app</strong>) while installing, then turn it back on afterward.</p>
+          <div class="step-visual">
+            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=900&q=80" alt="Phone security settings toggle">
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-num">3</span>
+            <span class="step-tag">Install APK</span>
+          </div>
+          <h3>Open the downloaded file to install</h3>
+          <p>Open your browser's <strong>Downloads</strong> list or the <strong>Files</strong> app, tap <strong>CricPulse.apk</strong>, allow <em>Install unknown apps</em> for that source if prompted, and tap <strong>Install</strong>.</p>
+          <div class="step-visual">
+            <img src="https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?auto=format&fit=crop&w=900&q=80" alt="Android app installation on mobile screen">
+          </div>
+        </article>
+      </div>
+
+      <div class="warn-box">
+        <strong>Security &amp; Eligibility Notice:</strong> Only download <strong>CricPulse.apk</strong> from official links, re-enable your device's security scan after installation, and ensure you meet the <strong>18+</strong> age and local law requirements where you use the app.
+      </div>
+    </section>
+
+    <section id="app-preview">
+      <div class="sec-head">
+        <h2>Built for Mobile Matchdays</h2>
+        <p>Quick navigation, live contest cards, and direct support access on your phone.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="shot-card">
+          <div class="shot-frame">
+            <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=900&q=80" alt="Stadium match atmosphere">
+          </div>
+          <div class="shot-cap">
+            <b>Live Match &amp; Event Focus</b>
+            <span>Browse active matchups, countdown timers, and contest prize breakdowns in one view.</span>
+          </div>
+        </div>
+
+        <div class="shot-card">
+          <div class="shot-frame">
+            <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=900&q=80" alt="Mobile app interface on smartphone">
+          </div>
+          <div class="shot-cap">
+            <b>Mobile-First Glass UI</b>
+            <span>Designed for smooth one-handed scrolling, quick pick selection, and clean bottom navigation.</span>
+          </div>
+        </div>
+
+        <div class="shot-card">
+          <div class="shot-frame">
+            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=900&q=80" alt="Connected cloud and account sync">
+          </div>
+          <div class="shot-cap">
+            <b>Synced Account &amp; Support</b>
+            <span>Sign in with your account and reach support directly inside the app whenever you need help.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>&copy; 2026 CricPulse. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms &amp; Conditions</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    function downloadCricPulseApk() {
+       const link = document.createElement('a');
+  // Matches the exact file name you uploaded to GitHub
+  link.href = './CricPulse.apk'; 
+  link.download = 'CricPulse.apk';
+      link.click();
+      document.body.removeChild(link);
+
+      const statusEl = document.getElementById('downloadStatus');
+      if (statusEl) {
+        statusEl.textContent = 'Starting download for CricPulse.apk — check your browser Downloads if it does not open automatically.';
+      }
+    }
+  </script>
+</body>
+</html>
