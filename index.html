@@ -507,16 +507,22 @@ const toast = (m,g="check") => {
   $("tw").appendChild(n); setTimeout(() => n.remove(), 2800);
 };
 
-// Function to open the APK modal and lock background scroll
+// Function to open the APK modal and lock background scroll without jiggling
 window.openApkModal = function() {
+  // Calculate scrollbar width to prevent layout shift
+  const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+  document.body.style.overflow = "hidden"; 
+  if (scrollbarWidth > 0) {
+    document.body.style.paddingRight = scrollbarWidth + 'px';
+  }
   document.getElementById("apk-modal").style.display = "flex";
-  document.body.style.overflow = "hidden"; // Prevents background scrolling
 };
 
 // Function to close the APK modal and unlock background scroll
 window.closeApkModal = function() {
+  document.body.style.overflow = ""; 
+  document.body.style.paddingRight = ""; // Reset padding
   document.getElementById("apk-modal").style.display = "none";
-  document.body.style.overflow = ""; // Restores background scrolling
 };
 
 // Function to handle the APK download
